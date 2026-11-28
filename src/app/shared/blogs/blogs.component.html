@@ -1,0 +1,76 @@
+<h1 class="bg-info text-white text-center text-capitalize p-3">Angular machine test - Blogs crud</h1>
+
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-6 mb-4 offset-md-3">
+            <div class="card">
+                <div class="card-header bg-info text-white text-center text-capitalize">
+                    <h1>{{isInEditMode ? "Update Blog" : "Add Blog"}}</h1>
+                </div>
+
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>Blog Title</label>
+                        <input type="text" class="form-control" #title>
+                    </div>
+                    <div class="form-group">
+                        <label>Blog Author</label>
+                        <input type="text" class="form-control" #author>
+                    </div>
+
+                    
+                    <div class="form-group">
+                        <label>Blog Content</label>
+                        <textarea class="form-control" rows="4" #content></textarea>
+                    </div>
+
+                    <button *ngIf="!isInEditMode" class="bg-black color-white" mat-raised-button class="w-100"
+                        (click)="onBlogAdd()">
+                        Add Post
+                    </button>
+                    <button *ngIf="isInEditMode" color="warn" mat-raised-button class="w-100" (click)="onUpdate()">
+                        Update Post
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-3 mb-3" *ngFor="let b of blogsArr">
+                <div class="card blogCard h-100">
+                    <div class="card-header">
+                        <h1><b>{{b.title}}</b></h1>
+                    </div>
+
+                    <div class="card-body p-2">
+                        <h3 class="text-primary mb-0"><strong>Author : {{b.author}}</strong> &nbsp; &nbsp;</h3>
+                        <p class="mb-0"><strong class="text-primary">Content : &nbsp; &nbsp;</strong>{{b.content}}</p>
+                    </div>
+
+                    <div class="card-footer d-flex justify-content-between">
+                        <button mat-mini-fab
+                        (click)="onEdit(b)"
+                        >
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                        <button mat-mini-fab color="warn"
+                        (click)="onDelete(b.id)"
+                        >
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<ng-template #noBlogsYet>
+    <div class="col-md-6 offset-md-3">
+        <h1 class="text-danger text-center">No Blogs Yet!!!</h1>
+    </div>
+</ng-template>

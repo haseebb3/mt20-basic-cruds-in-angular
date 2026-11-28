@@ -1,1 +1,15 @@
 /* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; background-color: #d2d2d2; }
+
+
+#todoCrud{
+    height: 35vh;
+    overflow-y: auto;
+}
+
+.postContainer{
+     height: 80vh;
+    overflow-y: auto;
+}
